@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Promise Day 💖</title>
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        font-family:'Segoe UI',sans-serif;
+        overflow:hidden;
+    }
+    .card{
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 20px 40px rgba(0,0,0,.2);
+        animation:pop 1s ease;
+        width:90%;
+        max-width:400px;
+    }
+    @keyframes pop{
+        from{transform:scale(.5);opacity:0}
+        to{transform:scale(1);opacity:1}
+    }
+    h1{color:#ff4b5c}
+    button{
+        padding:12px 25px;
+        border:none;
+        border-radius:25px;
+        font-size:16px;
+        cursor:pointer;
+        margin:10px;
+        transition:.3s;
+    }
+    .yes{background:#ff4b5c;color:white}
+    .no{background:#ccc}
+    button:hover{transform:scale(1.1)}
+    .hearts{
+        position:fixed;
+        top:0;left:0;
+        width:100%;height:100%;
+        pointer-events:none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button class="yes" onclick="yesClick()">Yes 💕</button>
+    <button class="no" onclick="noClick()">No 🙄</button>
+</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2023/03/06/audio_3f6c9f87e6.mp3">
+</audio>
+
+<script>
+let noCount = 0;
+let yesCount = 0;
+
+function noClick(){
+    noCount++;
+    if(noCount==1){
+        alert("Niku nenu istam ledu ani munde telusu 😌");
+    }else if(noCount==2){
+        alert("Evaraina unara? 🤔");
+    }else{
+        alert("No option work avvadu 😜");
+    }
+}
+
+function yesClick(){
+    yesCount++;
+    if(yesCount==1){
+        alert("Baga alochinchu… inkosari 😌");
+    }
+    else if(yesCount==2){
+        alert("Nannu baristava nijamaga? 😏");
+    }
+    else if(yesCount==3){
+        alert("Inka tappadu 😂");
+    }
+    else{
+        document.getElementById("music").play();
+        document.body.innerHTML = `
+        <div class="card">
+            <h1>Good Boy Rajinikar 😎💖</h1>
+            <p style="font-size:18px;">
+            "Promises are not just words, they are feelings sealed with trust."
+            </p>
+            <p style="font-size:28px;">🤗🤗🤗🤗🤗🤗🤗🤗🤗</p>
+            <h2>I Love You Rajinikar ❤️</h2>
+            <h3>Happy Promise Day 💍✨</h3>
+        </div>`;
+        createHearts();
+    }
+}
+
+function createHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.style.position="fixed";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.top="100%";
+        heart.style.fontSize=(20+Math.random()*20)+"px";
+        heart.style.animation="float 4s linear";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },300);
+}
+
+const style=document.createElement("style");
+style.innerHTML=`
+@keyframes float{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-120vh);opacity:0}
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
